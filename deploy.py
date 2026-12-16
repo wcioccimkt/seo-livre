@@ -51,7 +51,7 @@ export default {{
 # Service bindings para auditar os outros sites do Washington em workers.dev
 # (a Cloudflare bloqueia Worker buscar Worker da mesma conta pelo endereço público).
 SITES_WASHINGTON = ['avaliacaoemsantos', 'imoveis-nextjs', 'imoveis-washington-ciocci',
-                    'landing-pages-corretores', 'peritoavaliador', 'site1', 'washington-trumpet-aulas']
+                    'landing-pages-corretores', 'peritoavaliador', 'seo-livre', 'site1', 'washington-trumpet-aulas']
 BINDINGS = [{'type': 'service', 'name': 'SVC_' + s.replace('-', '_').upper(), 'service': s} for s in SITES_WASHINGTON]
 
 code = """
