@@ -206,9 +206,10 @@ async function audit(rawUrl) {
     } catch { /* ignora */ }
   }
 
-  const [robotsTxt, sitemap, llms] = await Promise.all([
-    existsAt(origin, '/robots.txt'), existsAt(origin, '/sitemap.xml'), existsAt(origin, '/llms.txt'),
+  const [robotsTxt, sitemapXml, sitemapIndex, llms] = await Promise.all([
+    existsAt(origin, '/robots.txt'), existsAt(origin, '/sitemap.xml'), existsAt(origin, '/sitemap-index.xml'), existsAt(origin, '/llms.txt'),
   ]);
+  const sitemap = { exists: sitemapXml.exists || sitemapIndex.exists };
 
   const issues = [];
   let score = 100;
