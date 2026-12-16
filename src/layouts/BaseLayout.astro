@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+const title = 'SEO Livre — Palavras-chave, auditoria e concorrência grátis';
+const description = 'Ferramenta gratuita de SEO: ideias de palavras-chave reais do autocomplete do Google, auditoria técnica da página, comparação com concorrentes e prompts para IA. Sem cadastro.';
+const canonical = 'https://seo-livre.clarinsantista.workers.dev/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'SEO Livre',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: canonical,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  description: 'Ferramenta gratuita de SEO com palavras-chave do autocomplete, auditoria técnica e comparação de concorrentes.',
+};
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="SEO Livre — SEO gratuito, sem cadastro">
+<meta property="og:description" content="Palavras-chave reais, auditoria técnica, concorrência e prompts para IA. Grátis e sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content="https://seo-livre.clarinsantista.workers.dev/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+</head>
+<body>
+<slot />
+</body>
+</html>

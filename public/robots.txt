@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://seo-livre.clarinsantista.workers.dev/sitemap-index.xml
