@@ -46,6 +46,7 @@ function auditHtml(d){
     d.issues.forEach(function(i){h+='<div class="issue"><span class="badge b-'+i.impact+'">'+i.impact+'</span> <strong>'+esc(i.title)+'</strong><p>'+esc(i.detail)+'</p><p><strong>Como corrigir:</strong> '+esc(i.fix)+'</p></div>'});
   }else{h+='<p><strong>Nenhum problema encontrado nesta análise. 🎉</strong></p>'}
   h+='<p class="muted" style="margin-top:1rem;border-top:1px solid #dadce0;padding-top:.8rem"><strong>Os dados acima são reais e medidos na hora</strong>, lidos diretamente da página analisada. A nota (de 0 a 100) é um resumo calculado a partir deles — não é uma nota oficial do Google.</p>';
+  var cta=document.getElementById('cta-final'); if(cta)cta.style.display=(d.score<100?'none':'');
   if(d.score<100){
     h+='<div class="card" style="text-align:center;border:2px solid #1a73e8;margin-top:1rem"><strong>Quer um site nota 100?</strong><p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p><p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://landing-pages-corretores.clarinsantista.workers.dev/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p></div>';
   }
