@@ -19,7 +19,7 @@ O **SEO Livre** é uma plataforma gratuita de SEO e de visibilidade em buscas de
 - **IA (prompts)**: prompts prontos para ChatGPT/Gemini e checklist para ser citado pelas IAs.
 - **Rankings**: como acompanhar posições de graça no Google Search Console.
 
-## Estrutura (Astro, padrão dos sites do Washington)
+## Estrutura (Astro)
 
 - `src/pages/index.astro` — página principal (abas e seção “O que é esta ferramenta”); chama as APIs do próprio Worker via `fetch`.
 - `src/layouts/BaseLayout.astro` — `<head>` com SEO moderno (title/description, canonical, Open Graph, Twitter Card, JSON-LD WebApplication).
