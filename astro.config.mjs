@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://seo-livre.clarinsantista.workers.dev',
+  site: 'https://seolivre.com.br',
   integrations: [sitemap()],
   build: { inlineStylesheets: 'auto' },
 });

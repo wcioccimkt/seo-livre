@@ -6,7 +6,7 @@
 Plataforma gratuita de SEO e de visibilidade em buscas de IA (Google AI Overview, Gemini e ChatGPT) para pesquisa de palavras-chave, auditoria técnica, análise de concorrentes e acompanhamento de rankings. Dados reais: autocomplete do Google e análise do HTML das páginas. Estimativa rotulada: dificuldade das palavras-chave por regras. Não incluído por ser dado pago: volume de busca, CPC, tráfego de concorrentes e backlinks — alternativas gratuitas são Google Keyword Planner, Google Trends e Google Search Console.
 
 ## Ferramentas
-- [Palavras-chave](https://seo-livre.clarinsantista.workers.dev/): ideias reais do autocomplete com dificuldade estimada por regras e exportação CSV.
-- [Auditoria](https://seo-livre.clarinsantista.workers.dev/): análise técnica do HTML real da página, com nota e correções priorizadas.
-- [Concorrência](https://seo-livre.clarinsantista.workers.dev/): comparação técnica lado a lado e lacuna de palavras-chave no conteúdo.
-- [IA](https://seo-livre.clarinsantista.workers.dev/): prompts prontos para ChatGPT e Gemini.
+- [Palavras-chave](https://seolivre.com.br/): ideias reais do autocomplete com dificuldade estimada por regras e exportação CSV.
+- [Auditoria](https://seolivre.com.br/): análise técnica do HTML real da página, com nota e correções priorizadas.
+- [Concorrência](https://seolivre.com.br/): comparação técnica lado a lado e lacuna de palavras-chave no conteúdo.
+- [IA](https://seolivre.com.br/): prompts prontos para ChatGPT e Gemini.

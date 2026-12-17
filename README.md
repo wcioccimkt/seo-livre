@@ -1,7 +1,7 @@
 # SEO Livre
 
 Plataforma gratuita de SEO e visibilidade em IA, estilo Ubersuggest, feita em **Astro** e publicada na Cloudflare:
-**https://seo-livre.clarinsantista.workers.dev**
+**https://seolivre.com.br**
 
 ## O que é esta ferramenta
 
@@ -38,6 +38,6 @@ npm run build
 python3 deploy.py
 ```
 
-Depois confira https://seo-livre.clarinsantista.workers.dev
+Depois confira https://seolivre.com.br
 
 Sem GitHub, sem login, sem custo (plano gratuito da Cloudflare).

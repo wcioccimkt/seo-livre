@@ -9,6 +9,9 @@ let ENV = null;
 async function fetchPage(url, ms, opts = {}) {
   try {
     const u = new URL(url);
+    if (ENV && (u.hostname === 'seolivre.com.br' || u.hostname === 'www.seolivre.com.br')) {
+      if (ENV.SVC_SEO_LIVRE) return await ENV.SVC_SEO_LIVRE.fetch(url, opts);
+    }
     if (u.hostname.endsWith('.clarinsantista.workers.dev') && ENV) {
       const name = 'SVC_' + u.hostname.split('.')[0].replace(/-/g, '_').toUpperCase();
       if (ENV[name]) return await ENV[name].fetch(url, opts);
