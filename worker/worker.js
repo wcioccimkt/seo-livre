@@ -169,7 +169,7 @@ async function audit(rawUrl) {
     return { error: 'Não consegui abrir essa página. O site pode estar fora do ar, muito lento ou bloqueando robôs. Confira o endereço e tente de novo.' };
   }
   if (resp.status === 404 && html.trim().length < 100 && url.hostname.endsWith('.workers.dev')) {
-    return { error: 'A Cloudflare bloqueou a leitura desse endereço workers.dev de dentro da ferramenta. Se o site tiver domínio próprio, audite pelo domínio; sites do Washington em clarinsantista.workers.dev já são lidos normalmente.' };
+    return { error: 'A Cloudflare bloqueou a leitura interna desse endereço workers.dev neste momento. Isso não é defeito do site auditado, que pode estar no ar normalmente — é uma limitação da leitura entre serviços da Cloudflare. Tente de novo em alguns minutos ou, se o site tiver domínio próprio, audite pelo domínio.' };
   }
   const timeMs = Date.now() - started;
   const finalUrl = resp.url || url.toString();
