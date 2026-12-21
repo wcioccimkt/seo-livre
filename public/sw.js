@@ -1,7 +1,7 @@
 // Service worker seguro: cache só de assets estáticos.
 // Navegação: network-first (fallback p/ cache offline).
 // Nunca cacheia POST, formulário ou /api/.
-const CACHE = 'seolivre-pwa-v1';
+const CACHE = 'seolivre-pwa-v2';
 const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.svg"];
 
 self.addEventListener('install', (event) => {
@@ -45,7 +45,24 @@ self.addEventListener('fetch', (event) => {
     || /\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|webmanifest)$/.test(url.pathname);
   if (!isStatic) return;
 
-  // stale-while-revalidate só para estáticos
+  // Script e estilo: sempre da rede primeiro, para nunca rodar código antigo
+  // do cache (foi o que mostrou "Rota não encontrada" na aba Tendências).
+  if (/\.(css|js)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // stale-while-revalidate só para imagens/fontes/manifesto
   event.respondWith(
     caches.match(req).then((hit) => {
       const network = fetch(req)
