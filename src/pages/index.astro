@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="card" id="o-que-e">
 <h2>O que é esta ferramenta</h2>
 <p>O <strong>SEO Livre</strong> é uma plataforma <strong>gratuita</strong> de SEO e de visibilidade em buscas de IA — como o <strong>Google AI Overview, o Gemini e o ChatGPT</strong> — feita para <strong>auditoria técnica de páginas, pesquisa de palavras-chave, tendências de busca e análise de concorrentes</strong>, no estilo de ferramentas conhecidas como o Ubersuggest, mas sem cadastro e sem custo.</p>
-<p><strong>O que ela faz com dados reais:</strong> as ideias de palavras-chave vêm do <strong>autocomplete do Google</strong> (o que as pessoas realmente digitam, incluindo perguntas), a aba <strong>Tendências</strong> mostra o gráfico oficial do <strong>Google Trends</strong> (interesse relativo de 0 a 100 no Brasil — não é número de buscas), e a auditoria e a comparação leem o <strong>HTML real</strong> das páginas — título, descrição, H1, imagens, dados estruturados, robots.txt, sitemap e llms.txt. A lacuna de palavras-chave mostra quais termos aparecem ou não no título, H1 e descrição de cada site comparado. <strong>Os dados da auditoria são reais e medidos na hora em que você analisa; a nota (de 0 a 100) é um resumo calculado a partir deles</strong> — não é uma nota oficial do Google.</p>
+<p><strong>O que ela faz com dados reais:</strong> as ideias de palavras-chave vêm do <strong>autocomplete do Google</strong> (o que as pessoas realmente digitam, incluindo perguntas), a aba <strong>Tendências</strong> prepara a consulta no <strong>Google Trends</strong> (interesse relativo de 0 a 100 no Brasil — não é número de buscas) e abre o gráfico já preenchido, e a auditoria e a comparação leem o <strong>HTML real</strong> das páginas — título, descrição, H1, imagens, dados estruturados, robots.txt, sitemap e llms.txt. A lacuna de palavras-chave mostra quais termos aparecem ou não no título, H1 e descrição de cada site comparado. <strong>Os dados da auditoria são reais e medidos na hora em que você analisa; a nota (de 0 a 100) é um resumo calculado a partir deles</strong> — não é uma nota oficial do Google.</p>
 <p><strong>O que é estimativa:</strong> a “dificuldade” de cada palavra-chave é uma <strong>estimativa por regras</strong> (termos de cauda longa tendem a ser mais fáceis; termos comerciais, mais disputados) e vem sempre rotulada assim. Os prompts de IA são sugestões geradas por modelo de texto, para você colar no ChatGPT ou no Gemini.</p>
 <p><strong>O que não está incluído, por ser dado pago:</strong> volume de busca e CPC (o Google só libera no Keyword Planner, que exige conta de anúncios), tráfego orgânico de concorrentes e backlinks (dados de Ahrefs, SEMrush e Ubersuggest). Aqui, <strong>nenhum número é inventado</strong>. As alternativas gratuitas são o <a href="https://ads.google.com/intl/pt-BR_br/home/tools/keyword-planner/" target="_blank" rel="noopener">Google Keyword Planner</a>, o <a href="https://trends.google.com.br/trends/" target="_blank" rel="noopener">Google Trends</a> e, para posições reais do seu site, o <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>.</p>
 </section>
@@ -49,7 +49,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section id="tab-trends" class="hidden">
 <div class="card">
 <h2>Tendências de busca (Google Trends)</h2>
-<p class="muted">Veja se o interesse por um termo está subindo ou caindo no Brasil — e compare dois termos. O gráfico é o oficial do Google Trends.</p>
+<p class="muted">Veja se o interesse por um termo está subindo ou caindo no Brasil — e compare dois termos. Digite, escolha o período e o gráfico abre no Google Trends já preenchido.</p>
 <div class="row"><input type="text" id="trends-1" placeholder="Termo (ex.: apartamento à venda em Santos)"></div>
 <div class="row" style="margin-top:.5rem"><input type="text" id="trends-2" placeholder="Comparar com (opcional, ex.: casa à venda em Santos)"><select id="trends-period" aria-label="Período"><option value="today 3-m">Últimos 90 dias</option><option value="today 12-m" selected>Últimos 12 meses</option><option value="today 5-y">Últimos 5 anos</option></select><button class="go" id="trends-btn">Ver tendência</button></div>
 <div id="trends-out" style="margin-top:1rem"></div>
@@ -106,5 +106,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </section>
 </main>
 <footer>Feito com dados públicos (autocomplete do Google/Bing, Google Trends e análise da página). Volume de busca, CPC, tráfego de concorrentes e backlinks são dados pagos e não estão incluídos — aqui, nenhum número é inventado.</footer>
-<script src="/app.js?v=10" defer is:inline></script>
+<script src="/app.js?v=11" defer is:inline></script>
 </BaseLayout>

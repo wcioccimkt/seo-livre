@@ -112,7 +112,5 @@ footer{max-width:980px;margin:0 auto;padding:1rem 1rem 3.2rem;color:var(--muted)
   button.go{padding:.8rem 1.3rem}
 }
 
-.trends-chart{min-height:420px;margin-top:.6rem}
-.trends-chart iframe{width:100%!important;border:0}
 
 select{flex:0 1 auto;cursor:pointer}

@@ -14,7 +14,7 @@ O **SEO Livre** é uma plataforma gratuita de SEO e de visibilidade em buscas de
 ## Funcionalidades
 
 - **Palavras-chave**: ideias reais do autocomplete com expansão por perguntas e letras, dificuldade estimada rotulada, copiar/exportar CSV, link para o Google Trends e prompts de IA do termo.
-- **Tendências**: gráfico incorporado oficial do Google Trends (interesse relativo de 0 a 100 no Brasil, 90 dias/12 meses/5 anos), com comparação de dois termos e link direto pré-preenchido. Não é volume de busca; a leitura direta dos dados do Trends por servidor é bloqueada/instável, por isso o gráfico oficial incorporado é o caminho usado.
+- **Tendências**: consulta preparada para o Google Trends (interesse relativo de 0 a 100 no Brasil, 90 dias/12 meses/5 anos, comparação de dois termos) com botão "Ver no Google Trends" que abre o gráfico já preenchido. Não é volume de busca. Não há caminho estável de gráfico dentro da página: o incorporador oficial expira/volta em branco (testado em 21/12/2026, inclusive no Firefox) e o Google limita a leitura dos dados pelo servidor — por isso a experiência é o botão, sem área em branco nem promessa de gráfico interno.
 - **Auditoria técnica**: nota 0–100 por regras transparentes e problemas priorizados por impacto (alto/médio/baixo), com explicação simples de como corrigir cada um.
 - **Concorrência**: compara 2–3 páginas com a mesma auditoria, lado a lado, mais a lacuna de palavras-chave no conteúdo.
 - **IA (prompts)**: prompts prontos para ChatGPT/Gemini e checklist para ser citado pelas IAs.

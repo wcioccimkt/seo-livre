@@ -40,16 +40,13 @@ $('trends-btn').onclick=function(){
   var out=$('trends-out');
   if(!terms.length){out.innerHTML='<p>Digite um termo para ver a tendência.</p>';return}
   var period=$('trends-period').value;
+  var periodLabel=$('trends-period').options[$('trends-period').selectedIndex].text;
   var dates=terms.map(function(){return encodeURIComponent(period)}).join(',');
   var q=terms.map(encodeURIComponent).join(',');
-  var explore='geo=BR&hl=pt-BR&date='+dates+'&q='+q;
-  var link='https://trends.google.com.br/trends/explore?'+explore;
-  var req=encodeURIComponent(JSON.stringify({comparisonItem:terms.map(function(t){return {keyword:t,geo:'BR',time:period}}),category:0,property:''}));
-  var eq=encodeURIComponent('q='+terms.join(',')+'&geo=BR&date='+terms.map(function(){return period}).join(','));
-  var embed='https://trends.google.com.br/trends/embed/explore/TIMESERIES?hl=pt-BR&tz='+new Date().getTimezoneOffset()+'&req='+req+'&eq='+eq;
-  out.innerHTML='<p><strong>Interesse de busca no Brasil</strong> para '+terms.map(function(t){return '“'+esc(t)+'”'}).join(' × ')+' · <a target="_blank" rel="noopener" href="'+esc(link)+'">Abrir no Google Trends</a></p>'
-    +'<p class="muted">Valores de 0 a 100 = interesse relativo no período (100 é o pico), não é número de buscas. Se o gráfico abaixo ficar em branco (bloqueador ou limite do Google), use o link acima — ele abre já com o termo preenchido.</p>'
-    +'<div class="trends-chart"><iframe title="Gráfico do Google Trends" src="'+esc(embed)+'" loading="lazy" height="440"></iframe></div>';
+  var link='https://trends.google.com.br/trends/explore?geo=BR&hl=pt-BR&date='+dates+'&q='+q;
+  out.innerHTML='<p><strong>Consulta pronta:</strong> '+terms.map(function(t){return '“'+esc(t)+'”'}).join(' × ')+' · Brasil · '+esc(periodLabel)+'</p>'
+    +'<p class="muted">O gráfico abre no Google Trends, já com o termo e o período preenchidos. Valores de 0 a 100 = interesse relativo no período (100 é o pico), não é número de buscas.</p>'
+    +'<p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.05rem;font-weight:600" target="_blank" rel="noopener" href="'+esc(link)+'">Ver no Google Trends ↗</a></p>';
 };
 ['trends-1','trends-2'].forEach(function(id){
   $(id).addEventListener('keydown',function(e){if(e.key==='Enter')$('trends-btn').click()});

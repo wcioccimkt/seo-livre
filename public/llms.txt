@@ -7,7 +7,7 @@ Plataforma gratuita de SEO e de visibilidade em buscas de IA (Google AI Overview
 
 ## Ferramentas
 - [Palavras-chave](https://seolivre.com.br/): ideias reais do autocomplete com dificuldade estimada por regras e exportação CSV.
-- [Tendências](https://seolivre.com.br/): gráfico oficial do Google Trends com interesse relativo (0 a 100) no Brasil e comparação entre dois termos; não é volume de busca.
+- [Tendências](https://seolivre.com.br/): consulta preparada para o Google Trends (interesse relativo de 0 a 100 no Brasil, comparação entre dois termos), abrindo o gráfico já preenchido; não é volume de busca.
 - [Auditoria](https://seolivre.com.br/): análise técnica do HTML real da página, com nota e correções priorizadas.
 - [Concorrência](https://seolivre.com.br/): comparação técnica lado a lado e lacuna de palavras-chave no conteúdo.
 - [IA](https://seolivre.com.br/): prompts prontos para ChatGPT e Gemini.
