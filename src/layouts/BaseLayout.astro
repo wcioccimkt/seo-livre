@@ -24,7 +24,13 @@ const schema = {
 <meta name="google-site-verification" content="bav-RKu6MA2sA3RKGGNgoc9nvU4hV9MHXvjsWmOiqzg">
 <link rel="canonical" href={canonical}>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SEO Livre">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:title" content="SEO Livre — SEO gratuito, sem cadastro">
 <meta property="og:description" content="Audite seu site grátis e descubra por que ele não aparece no Google. Palavras-chave reais, concorrência e prompts para IA, sem cadastro.">
 <meta property="og:type" content="website">
@@ -35,5 +41,6 @@ const schema = {
 </head>
 <body>
 <slot />
+<script src="/pwa.js" defer is:inline></script>
 </body>
 </html>

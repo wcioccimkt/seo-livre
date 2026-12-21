@@ -41,7 +41,8 @@ export default {{
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     return new Response(bytes, {{ headers: {{
       'content-type': (TYPES[ext] || 'application/octet-stream') + '; charset=utf-8',
-      'cache-control': path.endsWith('.html') || path.endsWith('.js') ? 'no-cache' : 'public, max-age=3600',
+      'cache-control': path.endsWith('.html') || path.endsWith('.js') || path.endsWith('.webmanifest') ? 'no-cache' : 'public, max-age=3600',
+      ...(path.startsWith('/icons/') ? {{ 'access-control-allow-origin': '*' }} : {{}}),
       'x-content-type-options': 'nosniff',
     }} }});
   }}
