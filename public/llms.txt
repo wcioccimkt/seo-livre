@@ -1,12 +1,13 @@
 # SEO Livre
 
-> Ferramenta gratuita de SEO e visibilidade em IA: ideias de palavras-chave reais do autocomplete do Google, auditoria técnica de páginas, comparação com concorrentes, prompts para IA e orientação de rankings via Google Search Console. Sem cadastro. Volume de busca, CPC, tráfego e backlinks são dados pagos e não estão incluídos; nenhum número é inventado.
+> Ferramenta gratuita de SEO e visibilidade em IA: ideias de palavras-chave reais do autocomplete do Google, tendências do Google Trends (interesse relativo), auditoria técnica de páginas, comparação com concorrentes, prompts para IA e orientação de rankings via Google Search Console. Sem cadastro. Volume de busca, CPC, tráfego e backlinks são dados pagos e não estão incluídos; nenhum número é inventado.
 
 ## O que é
 Plataforma gratuita de SEO e de visibilidade em buscas de IA (Google AI Overview, Gemini e ChatGPT) para pesquisa de palavras-chave, auditoria técnica, análise de concorrentes e acompanhamento de rankings. Dados reais: autocomplete do Google e análise do HTML das páginas. Estimativa rotulada: dificuldade das palavras-chave por regras. Não incluído por ser dado pago: volume de busca, CPC, tráfego de concorrentes e backlinks — alternativas gratuitas são Google Keyword Planner, Google Trends e Google Search Console.
 
 ## Ferramentas
 - [Palavras-chave](https://seolivre.com.br/): ideias reais do autocomplete com dificuldade estimada por regras e exportação CSV.
+- [Tendências](https://seolivre.com.br/): gráfico oficial do Google Trends com interesse relativo (0 a 100) no Brasil e comparação entre dois termos; não é volume de busca.
 - [Auditoria](https://seolivre.com.br/): análise técnica do HTML real da página, com nota e correções priorizadas.
 - [Concorrência](https://seolivre.com.br/): comparação técnica lado a lado e lacuna de palavras-chave no conteúdo.
 - [IA](https://seolivre.com.br/): prompts prontos para ChatGPT e Gemini.

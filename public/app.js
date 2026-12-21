@@ -3,7 +3,7 @@ function $(id){return document.getElementById(id)}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('active')});
   b.classList.add('active');
-  ['kw','audit','comp','ia'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab)});
+  ['kw','trends','audit','comp','ia'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab)});
 }});
 function copyText(t,btn){navigator.clipboard.writeText(t).then(function(){btn.textContent='Copiado!';setTimeout(function(){btn.textContent='Copiar'},1500)})}
 var lastIdeas=[];
@@ -34,6 +34,26 @@ $('kw-btn').onclick=async function(){
   }catch(e){out.innerHTML='<p>Algo falhou na busca. Tente de novo em alguns segundos.</p>'}
   $('kw-btn').disabled=false;
 };
+
+$('trends-btn').onclick=function(){
+  var terms=[$('trends-1').value.trim(),$('trends-2').value.trim()].filter(Boolean);
+  var out=$('trends-out');
+  if(!terms.length){out.innerHTML='<p>Digite um termo para ver a tendência.</p>';return}
+  var period=$('trends-period').value;
+  var dates=terms.map(function(){return encodeURIComponent(period)}).join(',');
+  var q=terms.map(encodeURIComponent).join(',');
+  var explore='geo=BR&hl=pt-BR&date='+dates+'&q='+q;
+  var link='https://trends.google.com.br/trends/explore?'+explore;
+  var req=encodeURIComponent(JSON.stringify({comparisonItem:terms.map(function(t){return {keyword:t,geo:'BR',time:period}}),category:0,property:''}));
+  var eq=encodeURIComponent('q='+terms.join(',')+'&geo=BR&date='+terms.map(function(){return period}).join(','));
+  var embed='https://trends.google.com.br/trends/embed/explore/TIMESERIES?hl=pt-BR&tz='+new Date().getTimezoneOffset()+'&req='+req+'&eq='+eq;
+  out.innerHTML='<p><strong>Interesse de busca no Brasil</strong> para '+terms.map(function(t){return '“'+esc(t)+'”'}).join(' × ')+' · <a target="_blank" rel="noopener" href="'+esc(link)+'">Abrir no Google Trends</a></p>'
+    +'<p class="muted">Valores de 0 a 100 = interesse relativo no período (100 é o pico), não é número de buscas. Se o gráfico abaixo ficar em branco (bloqueador ou limite do Google), use o link acima — ele abre já com o termo preenchido.</p>'
+    +'<div class="trends-chart"><iframe title="Gráfico do Google Trends" src="'+esc(embed)+'" loading="lazy" height="440"></iframe></div>';
+};
+['trends-1','trends-2'].forEach(function(id){
+  $(id).addEventListener('keydown',function(e){if(e.key==='Enter')$('trends-btn').click()});
+});
 function auditHtml(d){
   var h='<div class="row" style="align-items:center"><div class="score">'+d.score+'<span class="muted" style="font-size:1rem">/100</span></div><div><strong>'+esc(d.url)+'</strong><br><span class="muted">HTTP '+d.status+' · '+(d.timeMs/1000).toFixed(1)+'s · '+d.sizeKB+' KB de HTML</span></div></div>';
   h+='<div class="grid" style="margin-top:.8rem">';
@@ -48,7 +68,7 @@ function auditHtml(d){
   h+='<p class="muted" style="margin-top:1rem;border-top:1px solid #dadce0;padding-top:.8rem"><strong>Os dados acima são reais e medidos na hora</strong>, lidos diretamente da página analisada. A nota (de 0 a 100) é um resumo calculado a partir deles — não é uma nota oficial do Google.</p>';
   var cta=document.getElementById('cta-final'); if(cta)cta.style.display=(d.score<100?'none':'');
   if(d.score<100){
-    h+='<div class="card" style="text-align:center;border:2px solid #1a73e8;margin-top:1rem"><strong>Quer um site nota 100?</strong><p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p><p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://landing-pages-corretores.clarinsantista.workers.dev/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p></div>';
+    h+='<div class="card" style="text-align:center;border:2px solid #1a73e8;margin-top:1rem"><strong>Quer um site nota 100?</strong><p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p><p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://sites.seolivre.com.br/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p></div>';
   }
   return h;
 }

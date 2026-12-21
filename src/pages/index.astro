@@ -11,7 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </header>
 <section class="hero">
 <h1>SEO Livre</h1>
-<p><strong>Descubra em segundos por que seu site não aparece no Google.</strong> Auditoria técnica gratuita, com dados reais medidos na hora — e ainda palavras-chave, concorrência e prompts de IA. Sem cadastro, sem custo.</p>
+<p><strong>Descubra em segundos por que seu site não aparece no Google.</strong> Auditoria técnica gratuita, com dados reais medidos na hora — e ainda palavras-chave, tendências do Google Trends, concorrência e prompts de IA. Sem cadastro, sem custo.</p>
 <div class="search-hero">
 <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
 <input type="text" id="hero-input" placeholder="Digite o endereço do seu site (ex.: www.seusite.com.br)" aria-label="Digite o endereço do seu site">
@@ -22,8 +22,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <section class="card" id="o-que-e">
 <h2>O que é esta ferramenta</h2>
-<p>O <strong>SEO Livre</strong> é uma plataforma <strong>gratuita</strong> de SEO e de visibilidade em buscas de IA — como o <strong>Google AI Overview, o Gemini e o ChatGPT</strong> — feita para <strong>auditoria técnica de páginas, pesquisa de palavras-chave e análise de concorrentes</strong>, no estilo de ferramentas conhecidas como o Ubersuggest, mas sem cadastro e sem custo.</p>
-<p><strong>O que ela faz com dados reais:</strong> as ideias de palavras-chave vêm do <strong>autocomplete do Google</strong> (o que as pessoas realmente digitam, incluindo perguntas), e a auditoria e a comparação leem o <strong>HTML real</strong> das páginas — título, descrição, H1, imagens, dados estruturados, robots.txt, sitemap e llms.txt. A lacuna de palavras-chave mostra quais termos aparecem ou não no título, H1 e descrição de cada site comparado. <strong>Os dados da auditoria são reais e medidos na hora em que você analisa; a nota (de 0 a 100) é um resumo calculado a partir deles</strong> — não é uma nota oficial do Google.</p>
+<p>O <strong>SEO Livre</strong> é uma plataforma <strong>gratuita</strong> de SEO e de visibilidade em buscas de IA — como o <strong>Google AI Overview, o Gemini e o ChatGPT</strong> — feita para <strong>auditoria técnica de páginas, pesquisa de palavras-chave, tendências de busca e análise de concorrentes</strong>, no estilo de ferramentas conhecidas como o Ubersuggest, mas sem cadastro e sem custo.</p>
+<p><strong>O que ela faz com dados reais:</strong> as ideias de palavras-chave vêm do <strong>autocomplete do Google</strong> (o que as pessoas realmente digitam, incluindo perguntas), a aba <strong>Tendências</strong> mostra o gráfico oficial do <strong>Google Trends</strong> (interesse relativo de 0 a 100 no Brasil — não é número de buscas), e a auditoria e a comparação leem o <strong>HTML real</strong> das páginas — título, descrição, H1, imagens, dados estruturados, robots.txt, sitemap e llms.txt. A lacuna de palavras-chave mostra quais termos aparecem ou não no título, H1 e descrição de cada site comparado. <strong>Os dados da auditoria são reais e medidos na hora em que você analisa; a nota (de 0 a 100) é um resumo calculado a partir deles</strong> — não é uma nota oficial do Google.</p>
 <p><strong>O que é estimativa:</strong> a “dificuldade” de cada palavra-chave é uma <strong>estimativa por regras</strong> (termos de cauda longa tendem a ser mais fáceis; termos comerciais, mais disputados) e vem sempre rotulada assim. Os prompts de IA são sugestões geradas por modelo de texto, para você colar no ChatGPT ou no Gemini.</p>
 <p><strong>O que não está incluído, por ser dado pago:</strong> volume de busca e CPC (o Google só libera no Keyword Planner, que exige conta de anúncios), tráfego orgânico de concorrentes e backlinks (dados de Ahrefs, SEMrush e Ubersuggest). Aqui, <strong>nenhum número é inventado</strong>. As alternativas gratuitas são o <a href="https://ads.google.com/intl/pt-BR_br/home/tools/keyword-planner/" target="_blank" rel="noopener">Google Keyword Planner</a>, o <a href="https://trends.google.com.br/trends/" target="_blank" rel="noopener">Google Trends</a> e, para posições reais do seu site, o <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>.</p>
 </section>
@@ -31,6 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <nav class="tabs" id="ferramentas">
 <button data-tab="audit" class="active">Auditoria</button>
 <button data-tab="kw">Palavras-chave</button>
+<button data-tab="trends">Tendências</button>
 <button data-tab="comp">Concorrência</button>
 <button data-tab="ia">IA (prompts)</button>
 </nav>
@@ -43,6 +44,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <div id="kw-out" style="margin-top:1rem"></div>
 </div>
 <div class="card note warn"><strong>Por que não mostramos volume de busca e CPC?</strong> Porque são dados pagos: o Google só libera volume no Keyword Planner (exige conta de anúncios) e ferramentas como Ubersuggest, Ahrefs e SEMrush cobram por isso. Não inventamos números. Para ver de graça: <a href="https://ads.google.com/intl/pt-BR_br/home/tools/keyword-planner/" target="_blank" rel="noopener">Google Keyword Planner</a> e <a href="https://trends.google.com.br/trends/" target="_blank" rel="noopener">Google Trends</a> (tendência e comparação entre termos). A “dificuldade” aqui é uma <strong>estimativa por regras</strong> (cauda longa tende a ser mais fácil; termos comerciais, mais disputados) — não é dado oficial do Google.</div>
+</section>
+
+<section id="tab-trends" class="hidden">
+<div class="card">
+<h2>Tendências de busca (Google Trends)</h2>
+<p class="muted">Veja se o interesse por um termo está subindo ou caindo no Brasil — e compare dois termos. O gráfico é o oficial do Google Trends.</p>
+<div class="row"><input type="text" id="trends-1" placeholder="Termo (ex.: apartamento à venda em Santos)"></div>
+<div class="row" style="margin-top:.5rem"><input type="text" id="trends-2" placeholder="Comparar com (opcional, ex.: casa à venda em Santos)"><select id="trends-period" aria-label="Período"><option value="today 3-m">Últimos 90 dias</option><option value="today 12-m" selected>Últimos 12 meses</option><option value="today 5-y">Últimos 5 anos</option></select><button class="go" id="trends-btn">Ver tendência</button></div>
+<div id="trends-out" style="margin-top:1rem"></div>
+</div>
+<div class="card note warn"><strong>Como ler o gráfico:</strong> os valores vão de <strong>0 a 100</strong> e mostram o <strong>interesse relativo</strong> ao longo do tempo — 100 é o ponto mais alto do período, não são 100 buscas. O Google Trends não informa o volume exato de buscas (isso é dado pago do Keyword Planner); ele serve para confirmar se um termo está crescendo, caindo ou é mais forte que outro.</div>
 </section>
 
 <section id="tab-audit">
@@ -90,9 +102,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section id="cta-final" class="card" style="text-align:center;border:2px solid #1a73e8">
 <h2>Seu site tirou nota baixa na auditoria?</h2>
 <p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p>
-<p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://landing-pages-corretores.clarinsantista.workers.dev/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p>
+<p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://sites.seolivre.com.br/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p>
 </section>
 </main>
-<footer>Feito com dados públicos (autocomplete do Google/Bing e análise da página). Volume de busca, CPC, tráfego de concorrentes e backlinks são dados pagos e não estão incluídos — aqui, nenhum número é inventado.</footer>
-<script src="/app.js?v=8" defer is:inline></script>
+<footer>Feito com dados públicos (autocomplete do Google/Bing, Google Trends e análise da página). Volume de busca, CPC, tráfego de concorrentes e backlinks são dados pagos e não estão incluídos — aqui, nenhum número é inventado.</footer>
+<script src="/app.js?v=10" defer is:inline></script>
 </BaseLayout>
