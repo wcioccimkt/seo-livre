@@ -1,7 +1,7 @@
 // Service worker seguro: cache só de assets estáticos.
 // Navegação: network-first (fallback p/ cache offline).
 // Nunca cacheia POST, formulário ou /api/.
-const CACHE = 'seolivre-pwa-v2';
+const CACHE = 'seolivre-pwa-v3';
 const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.svg"];
 
 self.addEventListener('install', (event) => {
