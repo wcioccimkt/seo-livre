@@ -250,7 +250,8 @@ async function audit(rawUrl) {
   if (keywordsMeta) issue('baixo', 2, 'Meta keywords antiga presente', 'A meta keywords é obsoleta: o Google a ignora há muitos anos.', 'Pode remover; invista em título, descrição, textos e dados estruturados.');
   if (!robotsTxt.exists) issue('medio', 6, 'Sem robots.txt', 'O arquivo robots.txt orienta os robôs de busca.', 'Crie /robots.txt permitindo o site e apontando o sitemap.');
   if (!sitemap.exists) issue('medio', 6, 'Sem sitemap.xml', 'O sitemap lista suas páginas para o Google encontrar tudo.', 'Gere /sitemap.xml e cadastre no Google Search Console.');
-  if (!llms.exists) issue('baixo', 2, 'Sem llms.txt', 'O llms.txt é um resumo do site feito para IAs (ChatGPT, Gemini) lerem.', 'Crie /llms.txt com um título, resumo e links principais em texto simples.');
+  // llms.txt é apenas um arquivo opcional de resumo para IAs: a ausência dele
+  // não é problema de SEO nem desconta pontos da nota.
 
   const order = { alto: 0, medio: 1, baixo: 2 };
   issues.sort((a, b) => order[a.impact] - order[b.impact]);

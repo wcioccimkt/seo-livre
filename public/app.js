@@ -54,7 +54,7 @@ $('trends-btn').onclick=function(){
 function auditHtml(d){
   var h='<div class="row" style="align-items:center"><div class="score">'+d.score+'<span class="muted" style="font-size:1rem">/100</span></div><div><strong>'+esc(d.url)+'</strong><br><span class="muted">HTTP '+d.status+' · '+(d.timeMs/1000).toFixed(1)+'s · '+d.sizeKB+' KB de HTML</span></div></div>';
   h+='<div class="grid" style="margin-top:.8rem">';
-  var m=[['Título',d.title?d.titleLength+' caracteres':'Faltando'],['Meta description',d.description?d.descriptionLength+' caracteres':'Faltando'],['H1',d.h1.length],['H2 / H3',d.h2Count+' / '+d.h3Count],['Imagens',d.images+' ('+d.imagesNoAlt+' sem alt)'],['Links internos',d.linksInternal],['Links externos',d.linksExternal],['Dados estruturados',d.hasJsonLd?(d.schemaTypes.join(', ')||'Sim'):'Não'],['Canonical',d.canonical?'Sim':'Não'],['HTTPS',d.https?'Sim':'Não'],['Mobile (viewport)',d.viewport?'Sim':'Não'],['robots.txt',d.robotsTxt?'Sim':'Não'],['sitemap.xml',d.sitemap?'Sim':'Não'],['llms.txt',d.llmsTxt?'Sim':'Não']];
+  var m=[['Título',d.title?d.titleLength+' caracteres':'Faltando'],['Meta description',d.description?d.descriptionLength+' caracteres':'Faltando'],['H1',d.h1.length],['H2 / H3',d.h2Count+' / '+d.h3Count],['Imagens',d.images+' ('+d.imagesNoAlt+' sem alt)'],['Links internos',d.linksInternal],['Links externos',d.linksExternal],['Dados estruturados',d.hasJsonLd?(d.schemaTypes.join(', ')||'Sim'):'Não'],['Canonical',d.canonical?'Sim':'Não'],['HTTPS',d.https?'Sim':'Não'],['Mobile (viewport)',d.viewport?'Sim':'Não'],['robots.txt',d.robotsTxt?'Sim':'Não'],['sitemap.xml',d.sitemap?'Sim':'Não'],['llms.txt (opcional)',d.llmsTxt?'Sim':'Não']];
   m.forEach(function(x){h+='<div class="metric"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>'});
   h+='</div>';
   if(d.title)h+='<p><strong>Título:</strong> '+esc(d.title)+'</p>';
@@ -65,7 +65,7 @@ function auditHtml(d){
   h+='<p class="muted" style="margin-top:1rem;border-top:1px solid #dadce0;padding-top:.8rem"><strong>Os dados acima são reais e medidos na hora</strong>, lidos diretamente da página analisada. A nota (de 0 a 100) é um resumo calculado a partir deles — não é uma nota oficial do Google.</p>';
   var cta=document.getElementById('cta-final'); if(cta)cta.style.display=(d.score<100?'none':'');
   if(d.score<100){
-    h+='<div class="card" style="text-align:center;border:2px solid #1a73e8;margin-top:1rem"><strong>Quer um site nota 100?</strong><p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p><p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://sites.seolivre.com.br/" target="_blank" rel="noopener">Quero um site nota 100 →</a></p></div>';
+    h+='<div class="card" style="text-align:center;border:2px solid #1a73e8;margin-top:1rem"><strong>Quero um site otimizado para o Google</strong><p class="muted">Criamos sites para corretores de imóveis já otimizados para o Google e para as buscas de IA — paga uma vez, o site é seu, sem mensalidade obrigatória. Landing page a partir de R$ 790.</p><p><a class="go" style="display:inline-block;text-decoration:none;padding:.9rem 2.2rem;border-radius:999px;font-size:1.1rem;font-weight:600" href="https://sites.seolivre.com.br/" target="_blank" rel="noopener">Quero um site otimizado para o Google →</a></p></div>';
   }
   return h;
 }
@@ -87,7 +87,7 @@ $('comp-btn').onclick=async function(){
     var r=await fetch('/api/compare',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({urls:urls,term:$('comp-term').value.trim()})});
     var d=await r.json();
     if(d.error){out.innerHTML='<p>'+esc(d.error)+'</p>';return}
-    var rows=[['Nota técnica','score'],['Título','title'],['H1','h1text'],['Tamanho do HTML (KB)','sizeKB'],['Tempo (s)','timeS'],['Dados estruturados','schema'],['Imagens sem alt','imagesNoAlt'],['Links internos','linksInternal'],['sitemap.xml','sitemap'],['llms.txt','llmsTxt']];
+    var rows=[['Nota técnica','score'],['Título','title'],['H1','h1text'],['Tamanho do HTML (KB)','sizeKB'],['Tempo (s)','timeS'],['Dados estruturados','schema'],['Imagens sem alt','imagesNoAlt'],['Links internos','linksInternal'],['sitemap.xml','sitemap'],['llms.txt (opcional)','llmsTxt']];
     var h='<table><tr><th>Critério</th>'+d.sites.map(function(s){return '<th>'+esc(s.url||s.input)+'</th>'}).join('')+'</tr>';
     rows.forEach(function(row){
       h+='<tr><td><strong>'+row[0]+'</strong></td>'+d.sites.map(function(s){
